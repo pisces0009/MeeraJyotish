@@ -1,3 +1,6 @@
+// Make Node and the spawned Chrome use India time regardless of the host timezone.
+process.env.TZ = 'Asia/Kolkata';
+
 export const config: WebdriverIO.Config = {
     //
     // ====================
