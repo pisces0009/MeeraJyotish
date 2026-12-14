@@ -1,0 +1,281 @@
+
+        <!DOCTYPE html>
+        <html lang="mr">
+        <head>
+    <base href="../../">
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Rashi Bhavishya</title>
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+            <style>
+                body {
+                    font-family: 'Poppins', sans-serif;
+                    background: #0f0c29;
+                    background: -webkit-linear-gradient(to right, #24243e, #302b63, #0f0c29);
+                    background: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+                    color: #f0f0f0;
+                    margin: 0;
+                    padding: 20px;
+                    box-sizing: border-box;
+                }
+
+                .top-header {
+                    width: 100%;
+                    max-width: 1200px;
+                    margin: 0 auto 20px;
+                    box-sizing: border-box;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 15px 20px;
+                    background: rgba(0, 0, 0, 0.4);
+                    backdrop-filter: blur(12px);
+                    -webkit-backdrop-filter: blur(12px);
+                    border-radius: 15px;
+                    border: 1px solid rgba(255, 255, 255, 0.15);
+                    position: relative;
+                    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+                }
+                .top-header::after {
+                    content: '';
+                    width: 45px;
+                    flex: none;
+                }
+                .page-title {
+                    font-family: 'Orbitron', sans-serif;
+                    font-size: 2em;
+                    font-weight: 600;
+                    margin: 0;
+                    flex-grow: 1;
+                    text-align: center;
+                    color: #fff;
+                    position: relative;
+                    text-shadow: 0 0 8px rgba(0, 217, 255, .6), 0 0 15px rgba(0, 217, 255, .6), 0 0 25px rgba(0, 217, 255, .6);
+                }
+                .page-title .title-text {
+                    background: linear-gradient(100deg, #fff 0%, #fff 35%, #00d9ff 50%, #fff 65%, #fff 100%);
+                    background-size: 250% 100%;
+                    -webkit-background-clip: text;
+                    background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    text-shadow: none;
+                    filter: drop-shadow(0 0 8px rgba(0, 217, 255, .6));
+                    animation: titleShimmer 4s linear infinite;
+                }
+                .page-title .zodiac {
+                    width: 1.05em; height: 1.05em; border-radius: 50%; object-fit: cover;
+                    vertical-align: middle; border: 2px solid #ffb703;
+                    box-shadow: 0 0 3px #ffb703, 0 0 6px rgba(255, 123, 0, .35);
+                    transition: opacity .35s ease, transform .35s ease;
+                }
+                .page-title .zodiac.swap { opacity: 0; transform: scale(.4) rotate(-90deg); }
+                .page-title::after {
+                    content: '';
+                    position: absolute;
+                    left: 50%; bottom: -6px;
+                    width: 0; height: 2px;
+                    transform: translateX(-50%);
+                    background: linear-gradient(90deg, transparent, #ffb703, transparent);
+                    animation: underlineGrow 3s ease-in-out infinite;
+                }
+                @keyframes titleShimmer { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+                @keyframes underlineGrow { 0%,100% { width: 0; } 50% { width: 80%; } }
+                @media (prefers-reduced-motion: reduce) { .page-title *, .page-title::after { animation: none !important; transition: none !important; } .page-title::after { width: 60%; } }
+
+                .burger-menu {
+                    flex: none;
+                    cursor: pointer;
+                    padding: 5px;
+                }
+                .burger-icon {
+                    width: 35px;
+                    height: 35px;
+                    transition: transform 0.3s ease;
+                }
+                .burger-menu:hover .burger-icon {
+                    transform: scale(1.1);
+                }
+
+                .date-bar {
+                    max-width: 1200px;
+                    margin: 0 auto 25px;
+                    text-align: center;
+                }
+                .date-bar .date {
+                    font-size: 1.2em;
+                    color: #00d9ff;
+                }
+
+                .rashi-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                    gap: 25px;
+                    max-width: 1200px;
+                    margin: 0 auto;
+                }
+
+                .rashi-card {
+                    background: rgba(255, 255, 255, 0.05);
+                    backdrop-filter: blur(10px);
+                    -webkit-backdrop-filter: blur(10px);
+                    border-radius: 15px;
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    padding: 25px;
+                    text-align: center;
+                    transition: transform 0.3s ease, box-shadow 0.3s ease;
+                }
+
+                .rashi-card:hover {
+                    transform: translateY(-10px);
+                    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 119, 255, 0.5);
+                }
+
+                .rashi-icon {
+                    width: 80px;
+                    height: 80px;
+                    object-fit: cover;
+                    border-radius: 50%;
+                    margin-bottom: 15px;
+                    border: 3px solid rgba(255, 255, 255, 0.2);
+                }
+
+                .rashi-name {
+                    font-family: 'Orbitron', sans-serif;
+                    font-size: 1.8em;
+                    font-weight: 700;
+                    color: #fff;
+                    margin: 10px 0;
+                }
+
+                .rashi-fal {
+                    font-size: 1em;
+                    line-height: 1.6;
+                    color: #d0d0d0;
+                }
+
+                @media (max-width: 768px) {
+                    .page-title { font-size: 1.6em; }
+                    .date-bar .date { font-size: 0.95em; }
+                }
+                @media (max-width: 480px) {
+                    body { padding: 12px; }
+                    .burger-icon { width: 28px; height: 28px; }
+                    .top-header::after { width: 38px; }
+                    .top-header { padding: 10px 15px; }
+                    .page-title { font-size: 1.3em; white-space: nowrap; }
+                    .date-bar .date { font-size: 0.85em; white-space: nowrap; }
+                    #date-nav { gap: 6px !important; }
+                    #date-nav .nav-btn { width: 34px !important; height: 34px !important; font-size: 13px !important; }
+                    .rashi-grid { grid-template-columns: 1fr; }
+                }
+            </style>
+        </head>
+        <meta name="page-date" content="2026-12-14">
+        <body>
+
+            <div class="top-header">
+                <div class="burger-menu" onclick="window.location.href='index.html'" role="button" aria-label="Go to homepage">
+                    <img src="./images/burger-icon.png" alt="Menu Icon" class="burger-icon">
+                </div>
+                <h1 class="page-title"><img class="zodiac" id="zodiac-l" src="images/rashiIcons/mesh.jpg?v=2" alt=""> <span class="title-text">राशि भविष्य</span> <img class="zodiac" id="zodiac-r" src="images/rashiIcons/tula.jpg?v=2" alt=""></h1>
+            </div>
+            <div class="date-bar">
+                <div class="date" id="date-nav">सोमवार, डिसेंबर 14, 2026</div>
+            </div>
+            <div class="rashi-grid">
+                
+                <div class="rashi-card">
+                    <img src="./images/rashiIcons/mesh.jpg?v=2" alt="Rashi Icon" class="rashi-icon">
+                    <div class="rashi-name">मेष राशिफल</div>
+                    <div class="rashi-fal">तुमची कार्यक्षमता आणि आत्मविश्वास उच्च राहील, परंतु उच्च रक्तदाब किंवा थकवा टाळा. करिअरमध्ये पदोन्नती किंवा नवीन जबाबदाऱ्या मिळण्याची शक्यता आहे आणि व्यवसायात सांघिक कार्य फायदेशीर ठरेल. तुमची आर्थिक परिस्थिती मजबूत राहील, परंतु घाईघाईत गुंतवणूक करणे टाळा. कौटुंबिक जीवनात, आपल्या जोडीदारासोबत समन्वय राखा आणि बोलण्यात संयम ठेवा.</div>
+                </div>
+        
+                <div class="rashi-card">
+                    <img src="./images/rashiIcons/vrishabha.jpg?v=2" alt="Rashi Icon" class="rashi-icon">
+                    <div class="rashi-name">वृषभ राशिफल</div>
+                    <div class="rashi-fal">तुमचे आरोग्य सामान्य राहील, परंतु बदलत्या हवामानात घसादुखी किंवा सर्दी टाळा. तुम्हाला तुमच्या करिअरमध्ये वरिष्ठांकडून पाठिंबा मिळेल आणि कामाच्या ठिकाणी तुमची प्रतिष्ठा वाढेल. व्यवसायात स्थिरता आणि प्रलंबित कामांची पूर्तता अपेक्षित आहे. तुमची आर्थिक परिस्थिती सुधारेल, मात्र कुटुंब आणि भौतिक सुखसोयींवरील खर्च वाढू शकतो. तुमचे कौटुंबिक जीवन सुखकर राहील आणि तुम्हाला वडीलधाऱ्यांकडून मार्गदर्शन मिळेल.</div>
+                </div>
+        
+                <div class="rashi-card">
+                    <img src="./images/rashiIcons/mithun.jpg?v=2" alt="Rashi Icon" class="rashi-icon">
+                    <div class="rashi-name">मिथुन राशिफल</div>
+                    <div class="rashi-fal">मानसिक ताण किंवा झोपेच्या कमतरतेचा तुमच्या आरोग्यावर परिणाम होऊ शकतो, म्हणून ध्यान करा आणि पुरेशी विश्रांती घ्या. करिअरमधील अचानक बदल किंवा संशोधन आणि विश्लेषण हे एक व्यस्त काम असू शकते. जोखमीचे व्यावसायिक व्यवहार टाळा आणि कागदपत्रांची तपासणी करा. आर्थिकदृष्ट्या, तुमचा खर्च नियंत्रणात ठेवा; अनपेक्षित आर्थिक लाभ होण्याची किंचित शक्यता आहे. घरी संयम बाळगा आणि संवेदनशील विषयांवर शांतपणे संवाद साधा.</div>
+                </div>
+        
+                <div class="rashi-card">
+                    <img src="./images/rashiIcons/kark.jpg?v=2" alt="Rashi Icon" class="rashi-icon">
+                    <div class="rashi-name">कर्क राशिफल</div>
+                    <div class="rashi-fal">भावनिक चढ-उतार शक्य आहेत. तुमच्या पचनक्रियेकडे आणि शरीरातील पाण्याच्या संतुलनाकडे लक्ष द्या. तुमच्या करिअरमध्ये भागीदारी किंवा ग्राहकांशी थेट संवाद साधण्याच्या कामात वाढ होईल. व्यवसायात नवीन करार किंवा संयुक्त उपक्रमांबद्दल गंभीर चर्चा होण्याची शक्यता आहे. तुमची आर्थिक परिस्थिती संतुलित राहील. भागीदारीच्या आर्थिक व्यवहारांमध्ये पारदर्शकता राखा. तुमच्या कौटुंबिक जीवनात, तुमच्या जोडीदाराच्या भावनांचा आदर करा आणि परस्पर सामंजस्य वाढवा.</div>
+                </div>
+        
+                <div class="rashi-card">
+                    <img src="./images/rashiIcons/singh.jpg?v=2" alt="Rashi Icon" class="rashi-icon">
+                    <div class="rashi-name">सिंह राशिफल</div>
+                    <div class="rashi-fal">कामाचा ताण वाढेल. नियमित दिनचर्या ठेवा आणि पाठ किंवा सांध्यांच्या थकव्याकडे लक्ष द्या. तुमची कार्यक्षमता तुम्हाला स्पर्धात्मक करिअरमध्ये उत्कृष्ट कामगिरी करण्यास मदत करेल. सेवा, व्यवस्थापन किंवा प्रणाली सुधारणांशी संबंधित व्यवसाय फायदेशीर ठरतील. आर्थिक परिस्थिती चांगली राहील; कर्ज आणि मागील व्यवहारांची स्पष्ट नोंद ठेवा. घरगुती जीवनात व्यावहारिक राहा आणि आपल्या दैनंदिन जबाबदाऱ्या वाटून घ्या.</div>
+                </div>
+        
+                <div class="rashi-card">
+                    <img src="./images/rashiIcons/kanya.jpg?v=2" alt="Rashi Icon" class="rashi-icon">
+                    <div class="rashi-name">कन्या राशिफल</div>
+                    <div class="rashi-fal">सर्जनशीलता आणि मानसिक ताजेपणा वाढेल. पोटाच्या किंवा आम्लपित्ताच्या त्रासापासून सावध रहा. तुमच्या करिअरमध्ये, नियोजित प्रयत्न, शिक्षण, सल्लागार सेवा किंवा सर्जनशील प्रकल्प यश मिळवून देतील. व्यवसायात, ग्राहकांशी संपर्क आणि नवीन कल्पनांमुळे उत्पन्नाच्या संधी निर्माण होऊ शकतात. तुमची आर्थिक परिस्थिती सुधारेल. सुज्ञ गुंतवणुकीतून नफा मिळेल. तुम्हाला तुमच्या कुटुंबाशी आणि मुलांशी संबंधित चांगली बातमी किंवा सकारात्मक संदेश मिळू शकतो.</div>
+                </div>
+        
+                <div class="rashi-card">
+                    <img src="./images/rashiIcons/tula.jpg?v=2" alt="Rashi Icon" class="rashi-icon">
+                    <div class="rashi-name">तूळ राशिफल</div>
+                    <div class="rashi-fal">तुमचे लक्ष तुमच्या घरावर आणि कुटुंबावर असेल. छातीत दुखणे किंवा सर्दी यांपासून सावधगिरी बाळगा. तुमच्या करिअरमध्ये कामाच्या जागेत बदल करण्याची किंवा घर आणि ऑफिस यांच्यात संतुलन साधण्याची गरज भासू शकते. स्थावर मालमत्ता, वाहने किंवा घरगुती उत्पादनांशी संबंधित व्यावसायिक प्रकल्पांना गती मिळू शकते. तुमची आर्थिक परिस्थिती स्थिर राहील. घराची दुरुस्ती किंवा सजावटीवर खर्च होण्याची शक्यता आहे. तुमच्या कौटुंबिक जीवनात शांतता आणि सलोखा नांदेल.</div>
+                </div>
+        
+                <div class="rashi-card">
+                    <img src="./images/rashiIcons/vrishchik.jpg?v=2" alt="Rashi Icon" class="rashi-icon">
+                    <div class="rashi-name">वृश्चिक राशिफल</div>
+                    <div class="rashi-fal">धैर्य आणि संवाद कौशल्ये वाढतील. तुमच्या खांद्यांमध्ये किंवा मानेमध्ये ताठरपणा येणार नाही. तुमच्या करिअरमध्ये, छोटे दौरे, नेटवर्किंग, माध्यमांसमोर उपस्थिती किंवा सादरीकरणे सकारात्मक परिणाम देतील. व्यवसायात, सक्रिय जनसंपर्क आणि जलद निर्णयक्षमता फायदेशीर ठरेल. आर्थिक परिस्थिती समाधानकारक राहील आणि कष्टाने कमावलेले उत्पन्न वाढेल. कौटुंबिक जीवनात, भावंडांशी आणि जोडीदाराशी संवाद सुरळीत आणि सहकार्याचा राहील.</div>
+                </div>
+        
+                <div class="rashi-card">
+                    <img src="./images/rashiIcons/dhanu.jpg?v=2" alt="Rashi Icon" class="rashi-icon">
+                    <div class="rashi-name">धनु राशिफल</div>
+                    <div class="rashi-fal">वाणी आणि आर्थिक बाबींमध्ये घडामोडी घडतील. खाण्यापिण्यावर नियंत्रण ठेवा. तुमच्या करिअरमध्ये, पगार, भत्ते किंवा आर्थिक बाबींसंबंधीच्या चर्चेत स्पष्टता ठेवा. व्यवसायात, कौटुंबिक किंवा संचित भांडवलाशी संबंधित उद्योगांमध्ये नफा होण्याची शक्यता आहे. तुमची आर्थिक परिस्थिती मजबूत होईल; बचत आणि योग्य नियोजनावर लक्ष केंद्रित करा. कौटुंबिक जीवनात, तुम्हाला तुमच्या कुटुंबासोबत वेळ घालवण्याची आणि पारंपरिक मूल्ये जपण्याची संधी मिळेल.</div>
+                </div>
+        
+                <div class="rashi-card">
+                    <img src="./images/rashiIcons/makar.jpg?v=2" alt="Rashi Icon" class="rashi-icon">
+                    <div class="rashi-name">मकर राशिफल</div>
+                    <div class="rashi-fal">आत्मनिर्भरता आणि नेतृत्व कौशल्ये विकसित होतील. डोकेदुखी किंवा तणाव टाळा. तुमच्या करिअरमध्ये तुमच्या पुढाकाराचे आणि शिस्तीचे कौतुक होईल आणि तुम्हाला नवीन संधी मिळू शकतात. व्यवसायातील स्वतंत्र निर्णय आणि विस्ताराच्या योजना पुढे जाऊ शकतात. तुमची आर्थिक परिस्थिती सुधारेल, त्यामुळे तुमच्या ध्येयांनुसार खर्चाचे नियोजन करा. कौटुंबिक जीवनात स्वतःवर अतिरिक्त भार टाकणे टाळा आणि तुमच्या जोडीदारासोबत समन्वय राखा.</div>
+                </div>
+        
+                <div class="rashi-card">
+                    <img src="./images/rashiIcons/kumbha.jpg?v=2" alt="Rashi Icon" class="rashi-icon">
+                    <div class="rashi-name">कुंभ राशिफल</div>
+                    <div class="rashi-fal">तुम्हाला व्यस्त आणि अपुऱ्या झोपेचे जाणवू शकते; विश्रांतीला प्राधान्य द्या. तुमच्या करिअरमध्ये, पडद्यामागील काम, दूरस्थ किंवा बाह्य संपर्क आणि प्रकल्प पूर्ण करण्यावर लक्ष केंद्रित केले जाईल. बाह्य संपर्क किंवा नवीन क्षेत्रांद्वारे व्यवसायात नफा मिळवणे शक्य आहे, परंतु अनावश्यक खर्च टाळा. आर्थिकदृष्ट्या, खर्चावर नियंत्रण ठेवणे महत्त्वाचे आहे; बजेट सांभाळा. तुमच्या कौटुंबिक जीवनात, एकांत आणि शांत संभाषणे तुमच्या मनाला संतुलन देतील.</div>
+                </div>
+        
+                <div class="rashi-card">
+                    <img src="./images/rashiIcons/meen.jpg?v=2" alt="Rashi Icon" class="rashi-icon">
+                    <div class="rashi-name">मीन राशिफल</div>
+                    <div class="rashi-fal">आज, व्यवसायातील नफा आणि सामाजिक कार्यात वाढ होईल. तुमच्या पायांमधील किंवा झोपेतील अनियमिततेकडे लक्ष द्या. टीमच्या पाठिंब्याने आणि वरिष्ठांशी असलेल्या सकारात्मक संबंधांमुळे करिअरमधील ध्येये साध्य होतील. व्यवसायात, नेटवर्किंग, जुने संपर्क किंवा उत्पन्नाच्या नवीन स्रोतांमधून फायदा होण्याची शक्यता आहे. आर्थिक परिस्थिती चांगली राहील आणि उत्पन्नाचे स्रोत अधिक मजबूत होतील. कौटुंबिक जीवनात, मित्र आणि कुटुंबासोबतचे संबंध वाढतील आणि वातावरण सकारात्मक राहील.</div>
+                </div>
+        
+            </div>
+            <script src="archive-nav.js"></script>
+            <script>
+                (function () {
+                    var signs = ['mesh', 'vrishabha', 'mithun', 'kark', 'singh', 'kanya', 'tula', 'vrishchik', 'dhanu', 'makar', 'kumbha', 'meen'].map(function (n) { return 'images/rashiIcons/' + n + '.jpg?v=2'; });
+                    var l = document.getElementById('zodiac-l'), r = document.getElementById('zodiac-r');
+                    if (!l || !r || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                    var i = 0;
+                    setInterval(function () {
+                        l.classList.add('swap'); r.classList.add('swap');
+                        setTimeout(function () {
+                            i = (i + 1) % 12;
+                            l.src = signs[i]; r.src = signs[(i + 6) % 12];
+                            l.classList.remove('swap'); r.classList.remove('swap');
+                        }, 350);
+                    }, 1800);
+                })();
+            </script>
+        </body>
+        </html>
+        
